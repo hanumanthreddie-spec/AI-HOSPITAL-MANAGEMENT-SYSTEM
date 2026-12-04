@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ink: 27 31 42;
+  --color-paper: 247 245 240;
+  --color-sage: 74 124 111;
+  --color-copper: 196 131 90;
+  --color-slate: 107 114 128;
+  --color-rose: 217 79 92;
+  --color-surface: 255 255 255;
+  --color-surface-hover: 240 237 230;
+  --color-border: 229 225 216;
+}
+
+html.dark {
+  --color-ink: 232 230 225;
+  --color-paper: 19 21 28;
+  --color-sage: 90 155 138;
+  --color-copper: 212 149 90;
+  --color-slate: 156 163 175;
+  --color-rose: 232 100 112;
+  --color-surface: 30 33 48;
+  --color-surface-hover: 38 42 58;
+  --color-border: 46 50 69;
+}
+
+html {
+  background-color: rgb(var(--color-paper));
+  color: rgb(var(--color-ink));
+}
+
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'DM Serif Display', serif;
+  }
+  .font-mono-id {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .bg-paper { background-color: rgb(var(--color-paper)); }
+  .bg-surface { background-color: rgb(var(--color-surface)); }
+  .bg-surface-hover { background-color: rgb(var(--color-surface-hover)); }
+  .text-ink { color: rgb(var(--color-ink)); }
+  .text-slate { color: rgb(var(--color-slate)); }
+  .border-default { border-color: rgb(var(--color-border)); }
+  .accent-sage { color: rgb(var(--color-sage)); }
+  .accent-copper { color: rgb(var(--color-copper)); }
+  .accent-rose { color: rgb(var(--color-rose)); }
+}
